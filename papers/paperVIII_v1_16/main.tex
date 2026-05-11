@@ -1,0 +1,1019 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{longtable}
+\usepackage{float}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+
+\newcommand{\yt}{y_t}
+\newcommand{\yp}{y_+}
+\newcommand{\VgF}{V_g^F}
+\newcommand{\VfF}{V_f^F}
+\newcommand{\Omperm}{\Omega_{\rm perm}}
+\newcommand{\DelOm}{\Delta\Omega}
+\newcommand{\ssurv}{s_{\rm surv}}
+\newcommand{\aHR}{a_0^{\rm HR}}
+
+\title{\textbf{The Rational Hassan--Rosen Branch of BPB/MBE:\\
+Square Closure, Arithmetic Minimality, and Falsifiability}}
+
+\author{F. Pelletier\\
+\small BPB/MBE programme}
+
+\date{Draft v1.16 / Paper VIII v0.2 --- May 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We identify and audit a rational branch of ghost-free Hassan--Rosen bigravity \cite{HassanRosen2012} in four dimensions that yields the parameter-free acceleration scale
+\[
+a_0=\frac{cH_0}{5}.
+\]
+The branch is defined by \(\yt=3/10\), \(\yp=9/10\), and the binomial Friedmann source \(\VgF(\yt)=81/100\), giving \(s_{\rm HR}=4/5\) and \(1-s_{\rm HR}=1/5\). We show that the apparent \(K=4\) split is equivalent, under the rational-branch assumptions, to the square closure \(\VgF(\yt)=\yp^2\), an endpoint-force condition \(\VgF(\yt)=-\VgF{}'(0)\), and, in the minimal \(f\)-sector limit, an inter-sector matching \(\VgF(\yt)=-(3/4)\VfF(\yp)\). We further show that the integer-tower rational-index condition reduces to the elliptic curve \(Y^2=X^3+12X+14\), whose BPB-compatible integral point selects the \(1:3\) tower. Extending to rational towers, the BPB branch is the low-height MOND-compatible solution in the scanned rational class, separated from the nearest MOND-compatible rational competitor by nearly nine orders of magnitude in arithmetic height. We present the current status of the permanent projection, stability, data confrontation, a conjectural \(\beta_4=1/5\) EFT-memory closure, a spectro-geometric Higuchi screening of the rational branch, and a 2-adic/3-adic descent theorem proving BPB to be the global height-minimal seed of the strict-Higuchi spectro-geometric class. We close with explicit falsification criteria and guardrails: the physical origin of square closure, rational \(\nu\), and full covariant HR/EFT matching remains open. A partial derivation of the spectral-mass ratio is included, showing that \(\VgF{}''(\yt)/\VgF(\yt)\) is the unique scale-invariant mass ratio up to the kinetic normalisation of the HR scalar mode.
+The result should therefore be read as a reproducible branch audit: exact within its assumptions, arithmetically selective, and explicitly falsifiable, but not yet a complete first-principles derivation.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+The Letter associated with this work isolates the sharp acceleration-scale result
+\begin{equation}
+  a_0=\frac{cH_0}{5}.
+\end{equation}
+The goal of the present paper is different. It asks whether this number is merely a compact phenomenological coincidence, or whether it sits inside a constrained Hassan--Rosen (HR) rational branch with independent algebraic, arithmetic, and falsifiability structure.
+
+The answer reached in this draft is deliberately guarded. The BPB/MBE branch is not claimed to be a complete first-principles derivation from the full covariant HR action. Instead, we show that once the rational branch and square closure are imposed, the structure becomes highly constrained: the same point \(\yt=3/10\) is over-determined by several focal identities, the \(g\)- and \(f\)-sector sources factorize in parallel, the integer tower is selected by an elliptic integral-point computation, and the rational-tower extension identifies BPB/MBE as the low-height MOND-compatible branch in the scanned class.
+
+The four guiding words of the present paper are therefore:
+\[
+\text{exact},\qquad \text{minimal},\qquad \text{falsifiable},\qquad \text{reproducible}.
+\]
+
+\paragraph{Guardrails.}
+We do not claim an exact empirical MOND fit, a universal \(K=D\) theorem, a full HR stability proof, a quantum derivation, or a covariant derivation of \(\beta_4=1/5\). These are open gates, not hidden assumptions.
+
+\paragraph{Claim hierarchy.}
+The proof status is deliberately stratified. The exact branch arithmetic and the square-closure equivalences are algebraic results inside the stated branch assumptions. The integer-tower result is a computer-assisted arithmetic theorem. The rational-tower result is a bounded scan/height-minimality proposition, whereas the strict-Higuchi spectro-geometric seed-minimality result is an elementary 2-adic/3-adic descent theorem. The \(\beta_4=1/5\) memory closure is conjectural, while the spectro-geometric identities are algebraic once the spectral-mass ratio is adopted, and Sec.~10.1 derives this ratio up to the HR scalar kinetic normalisation; any dS/CFT or quantum interpretation remains conjectural. This hierarchy is part of the result, not a weakness hidden in the appendices.
+
+
+\paragraph{Main result in one sentence.}
+Inside the stated D=4 rational-branch assumptions, BPB/MBE is an exact HR branch with \(a_0=cH_0/5\), integer-tower uniqueness \(k=3\), and rational-tower low-height minimality; the remaining problem is the physical origin of the square closure and rational spectral condition.
+
+
+\paragraph{What is new in this paper.}
+Relative to the short Letter, the new content is fivefold: (i) the square-closure equivalence and its focal-point reformulations; (ii) the parallel \(g/f\) factorization; (iii) the integer-tower elliptic-curve certificate and rational-tower height separation; (iv) a falsifiability map separating algebraic results from conjectural EFT and spectral interpretations, including a partial derivation of the focal spectral-mass ratio up to \(C_{\rm kin}\); and (v) a 2-adic/3-adic descent theorem showing that BPB is the global height-minimal seed of the strict-Higuchi spectro-geometric class.
+
+\section{The exact D=4 HR rational branch}
+
+The branch uses the binomial HR Friedmann source
+\begin{equation}
+  \VgF(y)=\beta_0+3\beta_1 y+3\beta_2 y^2+\beta_3y^3.
+\end{equation}
+The rational coefficients are
+\begin{equation}
+  \beta_0=\frac{459}{500},\qquad
+  \beta_1=-\frac{27}{100},\qquad
+  \beta_2=\frac{3}{5},\qquad
+  \beta_3=-1.
+\end{equation}
+The two Bianchi points are
+\begin{equation}
+  \yt=\frac{3}{10},\qquad
+  \yp=\frac{9}{10}=3\yt.
+\end{equation}
+
+A direct exact evaluation gives
+\begin{equation}
+  \VgF(\yt)=\frac{81}{100}.
+\end{equation}
+The active/transient split is
+\begin{equation}
+  \DelOm=\frac{81}{500}.
+\end{equation}
+Therefore
+\begin{equation}
+  \frac{\DelOm}{\VgF(\yt)}
+  =
+  \frac{81/500}{81/100}
+  =
+  \frac15,
+\end{equation}
+and the exact HR survival split is
+\begin{equation}
+  s_{\rm HR}=\frac45,\qquad 1-s_{\rm HR}=\frac15.
+\end{equation}
+The corresponding acceleration scale is
+\begin{equation}
+  \aHR=cH_0(1-s_{\rm HR})=\frac{cH_0}{5}.
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{Exact rational branch values.}
+\begin{tabular}{llll}
+\toprule
+Object & Exact/source-locked value & Decimal & Status / note\\
+\midrule
+\(\beta_0\) & \(459/500\) & 0.918000000000 & HR rational coefficient\\
+\(\beta_1\) & \(-27/100\) & -0.270000000000 & HR rational coefficient\\
+\(\beta_2\) & \(3/5\) & 0.600000000000 & HR rational coefficient\\
+\(\beta_3\) & \(-1\) & -1.000000000000 & HR rational coefficient\\
+\(\yt\) & \(3/10\) & 0.300000000000 & lower Bianchi point\\
+\(\yp\) & \(9/10\) & 0.900000000000 & upper Bianchi point\\
+\(\VgF(\yt)\) & \(81/100\) & 0.810000000000 & binomial Friedmann source\\
+\(\DelOm\) & \(81/500\) & 0.162000000000 & active split\\
+\(s_{\rm HR}\) & \(4/5\) & 0.800000000000 & exact HR survival\\
+\(1-s_{\rm HR}\) & \(1/5\) & 0.200000000000 & exact HR active fraction\\
+\(s_{\rm surv,0}^{\rm HAL}\) & 0.7956924397708606 & 0.795692439771 & source-locked corpus\\
+\(1-s_{\rm surv,0}^{\rm HAL}\) & 0.2043075602291394 & 0.204307560229 & source-locked corpus\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+It is essential to distinguish the exact rational branch value \(1/5\) from the source-locked corpus value \(0.2043075602291394\). The former is a branch arithmetic result; the latter is the value used in the existing source-locked HAL corpus.
+
+No observational fit is used in the derivation of Eqs.~(2)--(9); the comparison with the HAL value is shown only to keep the exact HR branch value separate from the source-locked corpus value.
+
+\section{Square closure and focal-point identities}
+
+The first lock is the apparent ratio \(K=4\). Under the D=4 rational-tower assumptions, this is equivalent to the square closure
+\begin{equation}
+  \VgF(\yt)=\yp^2.
+\end{equation}
+Indeed,
+\begin{equation}
+  \yp^2=\left(\frac{9}{10}\right)^2=\frac{81}{100}=\VgF(\yt).
+\end{equation}
+
+The same focal point admits several equivalent or reinforcing forms:
+\begin{align}
+  \VgF(\yt)&=-\VgF{}'(0),\\
+  \VgF(\yt)&=(D-1)\yt\yp\qquad(D=4),\\
+  \VgF(\yt)+\VgF(\yp)&=(\yt+\yp)^3.
+\end{align}
+These identities do not yet derive the branch from a deeper HR principle. They show that the selected point is algebraically over-determined.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/Fig2_square_closure_focal_point_identities.pdf}
+\caption{Square closure and focal-point identities. Arrows denote algebraic equivalences or focal-point constraints under the D=4 rational-tower branch assumptions.}
+\end{figure}
+
+The identity used in Paper 0, \(\DelOm=\yt^2\VgF{}''(\yt)\), should also be treated carefully. Under the rational tower,
+\begin{equation}
+  \DelOm=t^2(3-4t).
+\end{equation}
+For the D=4 rational branch coefficients \(\beta_2=3/5\) and \(\beta_3=-1\),
+\begin{equation}
+  \VgF{}''(t)=6\beta_2+6\beta_3t=\frac{18}{5}-6t.
+\end{equation}
+Therefore the Paper 0 \S J identity requires
+\begin{equation}
+  3-4t=\frac{18}{5}-6t,
+\end{equation}
+which gives
+\begin{equation}
+  t=\frac{3}{10}.
+\end{equation}
+Thus this identity is another focal-point condition, not an automatic algebraic equality of the rational tower and not an independent derivation of \(t=3/10\).
+
+
+\begin{table}[H]
+\centering
+\caption{Focal-point identities and proof status.}
+\begin{tabular}{p{0.25\linewidth}p{0.28\linewidth}p{0.32\linewidth}}
+\toprule
+Identity & Role & Guardrail\\
+\midrule
+\(\VgF(\yt)=\yp^2\) & square closure / \(K=4\) equivalence & branch-level result, not a universal HR theorem\\
+\(\VgF(\yt)=-\VgF{}'(0)\) & endpoint-force form & no boundary quantization claimed\\
+\(\VgF(\yt)=(D-1)\yt\yp\) & product/harmonic form in D=4 & not promoted to an arbitrary-D theorem\\
+\(\VgF(\yt)+\VgF(\yp)=(\yt+\yp)^3\) & cubic-sum focal identity & diagnostic, not independent dynamics\\
+\(\DelOm=\yt^2\VgF{}''(\yt)\) & Paper 0 \S J identity & focal-point condition; not automatic under the tower\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{\texorpdfstring{\(g/f\)}{g/f} factorization and inter-sector matching}
+
+The \(g\)-sector source factorizes as
+\begin{equation}
+  \VgF(y)-\beta_0=-y(y-\yp)^2.
+\end{equation}
+The \(f\)-sector residual can be written as
+\begin{equation}
+  \VfF(y)=\beta_4 y^3-3(y-\yt)^2.
+\end{equation}
+Equivalently,
+\begin{equation}
+  \frac{\VfF(y)}{y^3}-\beta_4=-\frac{3(y-\yt)^2}{y^3}.
+\end{equation}
+Thus the \(g\)-sector carries a double structure at the upper point \(\yp\), while the \(f\)-sector carries a double structure at the lower point \(\yt\).
+
+In the strict minimal \(f\)-sector limit \(\beta_4=0\), the square closure becomes
+\begin{equation}
+  \VgF(\yt)=-\frac34\VfF(\yp),
+\end{equation}
+or, in D=4 form,
+\begin{equation}
+  \VgF(\yt)=-\frac{D-1}{D}\VfF(\yp).
+\end{equation}
+This is an algebraic inter-sector matching, not a proof that \(\beta_4=0\) is physically required.
+
+\section{Arithmetic uniqueness and minimality}
+
+\subsection{Integer-tower theorem}
+
+Generalize the tower to
+\begin{equation}
+  \yp=k\yt,\qquad k\in\mathbb{N}.
+\end{equation}
+The rational-\(\nu\) condition gives the Diophantine equation
+\begin{equation}
+  3k^3-6k^2+8k-2=m^2.
+\end{equation}
+With
+\begin{equation}
+  X=3k-2,\qquad Y=3m,
+\end{equation}
+this becomes the elliptic curve
+\begin{equation}
+  Y^2=X^3+12X+14.
+\end{equation}
+Sage computes the integral points, up to sign, as
+\begin{equation}
+  E(\mathbb{Z})=\{(-1,\pm1),(7,\pm21)\}.
+\end{equation}
+The BPB congruence filter \(X=3k-2\), \(Y=3m\), \(X\ge1\), selects only \(X=7\), hence
+\begin{equation}
+  k=3,\qquad m=7.
+\end{equation}
+This closes the integer-tower arithmetic uniqueness gate by computer-assisted integral-point computation using standard elliptic-curve integral-point methods as implemented in Sage \cite{Silverman2009,SageMath}.
+
+\begin{table}[H]
+\centering
+\caption{Integer-tower arithmetic certificate.}
+\begin{tabular}{p{0.34\linewidth}p{0.52\linewidth}}
+\toprule
+Item & Value / status\\
+\midrule
+Diophantine equation & \(3k^3-6k^2+8k-2=m^2\)\\
+Substitution & \(X=3k-2,\quad Y=3m\)\\
+Elliptic curve & \(Y^2=X^3+12X+14\)\\
+Sage rank and generators & rank \(2\); generators \((-1,1)\), \((7,21)\)\\
+Integral points & \((-1,\pm1)\), \((7,\pm21)\)\\
+BPB filter & \(X=3k-2,\;Y=3m,\;X\ge1\)\\
+Selected point & \(X=7,\ |Y|=21\)\\
+Conclusion & \(k=3,\ m=7\), integer-tower uniqueness\\
+Guardrail & integer-\(k\) theorem only; rational-\(k\) is separate\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/Fig4_integer_tower_elliptic_filter.pdf}
+\caption{Integer-tower elliptic curve filter. The integer-tower rational-index condition reduces to an elliptic integral-point problem; the BPB filter selects \(k=3\).}
+\end{figure}
+
+Within the selected \(k=3\) tower, the rational-index doublet is
+\begin{equation}
+  (K,\nu)=\left(4,\frac16\right),\qquad
+  (K,\nu)=\left(6,\frac56\right).
+\end{equation}
+The BPB/MBE branch is the lower member, selected by the observed galactic acceleration scale \cite{Milgrom1983,McGaugh2016}:
+\begin{equation}
+  a_0=\frac{cH_0}{5}.
+\end{equation}
+
+\subsection{Rational-tower minimality}
+
+If the tower is enlarged to \(k\in\mathbb{Q}_+\), BPB is no longer absolutely unique. A rational competitor exists:
+\begin{equation}
+  k=\frac{25}{9},\qquad K=4,\qquad t=\frac{100}{297},\qquad \nu=\frac{111}{250}.
+\end{equation}
+It has the same acceleration factor \(a_0=cH_0/5\), but with much higher arithmetic height. In the implemented scan,
+\begin{equation}
+  H_{\rm BPB}=4500,
+\end{equation}
+whereas
+\begin{equation}
+  H_{\rm competitor}=4.42092481875\times10^{12}.
+\end{equation}
+The height ratio is
+\begin{equation}
+  \frac{H_{\rm competitor}}{H_{\rm BPB}}=982\,427\,738.
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{MOND-compatible rational-tower branches in the scan.}
+\begin{tabular}{lllllll}
+\toprule
+Branch & \(k\) & \(K\) & \(t\) & \(\nu\) & \(a_0\) factor & Height\\
+\midrule
+BPB/MBE & \(3\) & \(4\) & \(3/10\) & \(1/6\) & \(1/5\) & \(4.5\times10^3\)\\
+Competitor & \(25/9\) & \(4\) & \(100/297\) & \(111/250\) & \(1/5\) & \(4.4209\times10^{12}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/Fig5_rational_k_height_separation.pdf}
+\caption{Rational-\(k\) MOND-compatible height separation. BPB is not globally unique over rational towers, but it is the low-height MOND-compatible solution in the scanned rational class.}
+\end{figure}
+
+The correct summary is therefore:
+\begin{equation}
+  \boxed{\text{BPB is integer-unique and rational-minimal.}}
+\end{equation}
+Here ``integer-unique'' has theorem status in the stated integer-tower class, whereas ``rational-minimal'' has proposition/scan status in the enlarged rational-tower class. This is distinct from the later strict-Higuchi spectro-geometric seed theorem, which is proven globally by \(2\)-adic/\(3\)-adic descent in Sec.~11.
+
+\section{Permanent projection and branch projection}
+
+The permanent projection is reduced but not fully derived. Three facts are currently established:
+\begin{enumerate}
+  \item \(V_g^F(0)=\beta_0\) is rejected as a physical survival split because it gives an unphysical ratio above unity.
+  \item Under \(\beta_4=0\), the dynamic branch identity
+  \begin{equation}
+    U_{\rm HR}(1,\yt)=\VgF(\yt)
+  \end{equation}
+  holds algebraically. For \(\beta_4\neq0\), the same bookkeeping is deformed by the residual \(f\)-sector volume,
+  \begin{equation}
+    U_{\rm HR}(1,\yt)=\VgF(\yt)+\beta_4\yt^3,
+  \end{equation}
+  which is precisely the term used in the EFT-memory closure of Sec.~9.
+  \item Testing projection/lapse choices indicates that \(X=1\) is selected by MOND coherence.
+\end{enumerate}
+However, the limit \(y\to0\) on the dynamic branch is formal and singular in the Paper 0 sign structure. Thus \(\Omperm=U_{\rm HR}(1,0)\) should be described as a formal projection, not a physically reached flow endpoint. A full Hamiltonian/gauge derivation of \(X=1\) remains open.
+
+\section{Stability and viability}
+
+The simple de Sitter Higuchi check passes:
+\begin{equation}
+  \frac{m_{\rm FP}^2}{H_0^2}\simeq4.69>2.
+\end{equation}
+This is the Fierz--Pauli/tensor-sector diagnostic, distinct from the spectro-geometric scalar-mass screen of Sec.~10.
+The beta-sign configuration is coherent, and the lower-Bianchi gradient check gives \(V\times V''>0\).
+
+The caveats are equally important. The branch inherits known finite-branch and early-time scalar caveats from bimetric cosmology. Strict \(\beta_4=0\) stresses the \(f\)-sector off the lower point, and global non-negativity of the simple \(f\)-source on the relevant interval requires
+\begin{equation}
+  \beta_4\ge\frac{40}{27},
+\end{equation}
+not \(\beta_4=1/5\). Therefore \(\beta_4=1/5\) should not be presented as a global \(f\)-sector positivity regulator.
+
+\section{Data confrontation and falsifiability}
+
+The exact branch predicts \(a_0=cH_0/5\), which is in the MOND/RAR acceleration regime but is about 10--15\% high relative to a common empirical RAR scale. This is a stress, not a kill.
+
+The source-locked low-\(z\) value \(1-s_{\rm surv,0}^{\rm HAL}=0.2043075602291394\) is close to \(0.2\), but the uncertainty on \(s\) or \(u=-\ln s\) must be quantified. In particular, the \(\beta_4=1/5\) memory conjecture is only a serious numerical test if the posterior width on \(u\) is smaller than the offset \(\Delta u\simeq5.4\times10^{-3}\); otherwise the equality should be treated as a structural clue rather than a discriminant.
+
+The exact BPB equation of state shape is not a generic CPL parameterization. It has the diagnostic anchors
+\begin{equation}
+  w_{\rm eff}(0)=-1,\qquad w_{\rm eff}(2)=-1,
+\end{equation}
+with an intermediate non-CPL excursion. DESI/Euclid/SNe tests should therefore be performed on the exact BPB \(w_{\rm eff}(z)\) shape, not inferred only from CPL summaries.
+
+\begin{table}[H]
+\centering
+\caption{Data and falsifiability stress map.}
+\begin{tabular}{p{0.22\linewidth}p{0.36\linewidth}p{0.30\linewidth}}
+\toprule
+Gate & Current status & Next test / falsifier\\
+\midrule
+RAR/BTFR & \(a_0=cH_0/5\) in correct regime but high by about 10--15\% & direct RAR/BTFR table with uncertainties\\
+Low-\(z\) split & HAL value close to \(0.2\), uncertainty still needed & estimate \(\sigma_s\) or \(\sigma_u\)\\
+DESI/\(w(z)\) & exact BPB shape not directly tested by CPL summaries & likelihood for BPB \(w_{\rm eff}(z)\)\\
+Stability & first checks pass; finite-branch caveats remain & full scalar/gradient perturbation analysis\\
+\(\beta_4\) memory & strong numerical clue; action derivation open & derive multiplicative survival from HR/EFT\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A clear future falsifier is:
+\begin{quote}
+A robust convergence toward a large negative \(w_a\), for example \(w_a<-0.4\) at high significance across DESI/Euclid/SNe in a way incompatible with the exact BPB shape, would seriously disfavor the branch.
+\end{quote}
+
+\section{\texorpdfstring{\(\beta_4=1/5\)}{beta4=1/5} EFT-memory conjecture}
+
+The clean conjectural \(f\)-sector value is
+\begin{equation}
+  \beta_4=1-s_{\rm HR}=\frac15.
+\end{equation}
+The residual \(f\)-sector monomial is
+\begin{equation}
+  \delta U_f(y)=\beta_4y^3.
+\end{equation}
+At the lower Bianchi point,
+\begin{equation}
+  \delta_f=\delta U_f(\yt)=\beta_4\yt^3.
+\end{equation}
+With \(\beta_4=1/5\) and \(\yt=3/10\),
+\begin{equation}
+  \delta_f=\frac15\left(\frac{3}{10}\right)^3=\frac{27}{5000}=0.0054.
+\end{equation}
+
+If the residual \(f\)-sector factor multiplies the survival factor,
+\begin{equation}
+  s_{\rm eff}=s_{\rm HR}e^{-\delta_f},
+\end{equation}
+then the logarithmic memory variable
+\begin{equation}
+  u=-\ln s
+\end{equation}
+receives the correction additively:
+\begin{equation}
+  \Delta u=\delta_f.
+\end{equation}
+Thus
+\begin{equation}
+  \Delta u=\beta_4\yt^3.
+\end{equation}
+
+Numerically, the HAL/source-locked value gives
+\begin{equation}
+  \Delta u_{\rm HAL}=0.005398998685790\ldots,
+\end{equation}
+whereas
+\begin{equation}
+  \frac{27}{5000}=0.0054.
+\end{equation}
+The signed difference is approximately \(-1.0\times10^{-6}\). This is a strong EFT-memory clue, but not a full covariant HR action derivation. Discriminating this conjecture from a numerical coincidence requires the posterior uncertainty on \(s_{\rm surv,0}\), or equivalently on \(u=-\ln s\), from the joint source-locked analysis; this uncertainty is not reported in the present note.
+
+\section{Spectro-geometric structure and Higuchi screening}
+
+\paragraph{Status of this section.}
+This section is structural. It exposes algebraic identities relating the BPB/MBE branch parameters to the de Sitter scalar spectrum on the same background. No quantization of the HR action is claimed, and no full dS/CFT derivation is asserted. The technical bridge used below is the spectral-mass ratio
+\begin{equation}
+  \frac{m_{\rm spec}^2}{H^2}
+  =
+  \frac{\VgF{}''(\yt)}{\VgF(\yt)}.
+\end{equation}
+Sec.~10.1 gives a partial derivation of this ratio from minisuperspace/focal-point consistency; the remaining open step is the full HR perturbative computation of the scalar kinetic normalisation.
+
+
+\subsection{Spectral-mass ratio from focal-point consistency}
+
+\paragraph{Status of this lemma.}
+This is a partial derivation. It shows that, on the dynamic branch and at a focal point satisfying \(\VgF{}'(\yt)=0\), the only scale-invariant mass ratio available for the homogeneous scalar fluctuation is
+\begin{equation}
+  \frac{\VgF{}''(\yt)}{\VgF(\yt)}.
+\end{equation}
+The remaining normalisation is the kinetic factor of the scalar mode in the full HR perturbation theory \cite{Comelli2012,Akrami2015}.
+
+Let
+\begin{equation}
+  y(t)=\frac{a_f(t)}{a_g(t)}=\yt+\delta y(t).
+\end{equation}
+In the minisuperspace sector, the HR potential contributes
+\begin{equation}
+  \mathcal{L}_{\rm pot}\sim m^2 M_{\rm eff}^2 a_g^3 \VgF(y).
+\end{equation}
+At the focal point,
+\begin{equation}
+  \VgF{}'(\yt)=0,
+\end{equation}
+so the leading restoring term is quadratic:
+\begin{equation}
+  \delta^2\mathcal{L}_{\rm pot}\sim
+  m^2 M_{\rm eff}^2 a_g^3\,\VgF{}''(\yt)(\delta y)^2.
+\end{equation}
+The de Sitter background is fixed by the Friedmann constraint
+\begin{equation}
+  H^2\propto m^2\VgF(\yt),
+\end{equation}
+with the proportionality depending only on the Planck-mass convention. Therefore the dimensionless scalar mass ratio must take the form
+\begin{equation}
+  \frac{m_{\rm eff}^2}{H^2}
+  =
+  C_{\rm kin}\,
+  \frac{\VgF{}''(\yt)}{\VgF(\yt)},
+\end{equation}
+where \(C_{\rm kin}\) is the kinetic normalisation of the scalar eigenmode after solving the HR constraints. Under the canonical Klein--Gordon normalisation adopted in the spectral reading of this paper,
+\begin{equation}
+  C_{\rm kin}=1,
+\end{equation}
+and thus
+\begin{equation}
+  \frac{m_{\rm spec}^2}{H^2}
+  =
+  \frac{\VgF{}''(\yt)}{\VgF(\yt)}
+  =
+  \frac{20}{9}.
+\end{equation}
+
+This lemma upgrades the ratio \(20/9\) from an arbitrary proxy to the unique focal-point mass invariant, modulo the scalar kinetic normalisation. A full HR perturbative derivation should compute \(C_{\rm kin}\) directly. If it gives \(C_{\rm kin}\neq1\), the spectral identities of Sec.~10 remain algebraic after the replacement \(20/9\mapsto C_{\rm kin}20/9\), but the Higuchi margin must be re-evaluated.
+
+\subsection{The dS scalar spectrum on the BPB background}
+
+A scalar mode on \(dS_D\) admits two boundary scaling dimensions \cite{Strominger2001,Witten2001dS}.
+\begin{equation}
+  \Delta_\pm=\frac{D-1}{2}\pm\nu,
+  \qquad
+  \nu^2=\left(\frac{D-1}{2}\right)^2-\frac{m_{\rm spec}^2}{H^2}.
+\end{equation}
+For \(D=4\),
+\begin{equation}
+  \Delta_\pm=\frac32\pm\nu,
+  \qquad
+  \Delta_+\Delta_-=\frac94-\nu^2=\frac{m_{\rm spec}^2}{H^2}.
+\end{equation}
+In the BPB rational branch,
+\begin{equation}
+  \frac{\VgF{}''(\yt)}{\VgF(\yt)}
+  =
+  \frac{20}{9}.
+\end{equation}
+Therefore
+\begin{equation}
+  \nu^2=\frac94-\frac{20}{9}=\frac1{36},
+  \qquad
+  \nu=\frac16,
+\end{equation}
+and
+\begin{equation}
+  \Delta_-=\frac43,\qquad \Delta_+=\frac53.
+\end{equation}
+The value \(20/9=\Delta_+\Delta_-\) thus has a direct spectral reading: the relative curvature of the HR Friedmann source at the lower Bianchi point coincides with the canonical Klein--Gordon spectral-mass ratio of a scalar mode on the same de Sitter background.
+
+\subsection{Spectro-geometric identities}
+
+The rational branch values imply
+\begin{equation}
+  1-s_{\rm HR}
+  =
+  \yt^2\,\Delta_+\Delta_-
+  =
+  \left(\frac{3}{10}\right)^2\frac{20}{9}
+  =
+  \frac15.
+\end{equation}
+Equivalently,
+\begin{equation}
+  s_{\rm HR}=\frac{\Delta_-}{\Delta_+}=\frac45,
+\end{equation}
+\begin{equation}
+  1-s_{\rm HR}=\frac{2\nu}{\Delta_+}=\frac15,
+\end{equation}
+and
+\begin{equation}
+  u_{\rm HR}=\ln\frac{\Delta_+}{\Delta_-}=\ln\frac54.
+\end{equation}
+Therefore the rounded HR branch admits two equivalent bookkeepings:
+\begin{table}[H]
+\centering
+\caption{HR rational quantities and their spectral rewriting.}
+\begin{tabular}{lll}
+\toprule
+Quantity & HR rational form & dS spectral form\\
+\midrule
+Survival fraction & \(s_{\rm HR}=4/5\) & \(\Delta_-/\Delta_+\)\\
+Logarithmic memory & \(u_{\rm HR}=\ln(5/4)\) & \(\ln(\Delta_+/\Delta_-)\)\\
+Active fraction & \(1-s_{\rm HR}=1/5\) & \(2\nu/\Delta_+\)\\
+Acceleration scale & \(a_0=cH_0/5\) & \(cH_0\,\yt^2\Delta_+\Delta_-\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The \texorpdfstring{\((\yt,\nu)\)}{(yt,nu)} Diophantine class and Higuchi screening}
+
+Under the integer-tower condition \(\yp=3\yt\), square closure \(\VgF(\yt)=\yp^2\), focal condition \(\VgF{}'(\yt)=0\), and normalization \(\beta_3=-1\), the coefficients are fixed by \(\yt\):
+\begin{equation}
+  \beta_2=2\yt,\qquad
+  \beta_1=-3\yt^2,\qquad
+  \beta_0=9\yt^2+4\yt^3.
+\end{equation}
+The relative curvature becomes
+\begin{equation}
+  \frac{\VgF{}''(\yt)}{\VgF(\yt)}
+  =
+  \frac{2}{3\yt},
+\end{equation}
+hence
+\begin{equation}
+  \nu^2(\yt)=\frac94-\frac{2}{3\yt}.
+\end{equation}
+In the bounded rational scan \(q\le15\), the spectro-geometric Diophantine class gives five candidates:
+\begin{table}[H]
+\centering
+\caption{Bounded spectro-geometric candidates and Higuchi screening.}
+\begin{tabular}{llllll}
+\toprule
+\(\yt\) & \(\nu\) & \(m_{\rm spec}^2/H^2\) & Higuchi status & \(a_0/(cH_0)\) & Outcome\\
+\midrule
+\(1/3\) & \(1/2\) & \(2\) & saturated & \(2/9\) & not RAR-selected\\
+\(3/7\) & \(5/6\) & \(14/9\) & violated & \(2/7\) & rejected\\
+\(\mathbf{3/10}\) & \(\mathbf{1/6}\) & \(\mathbf{20/9}\) & strict pass & \(\mathbf{1/5}\) & BPB\\
+\(8/15\) & \(1\) & \(5/4\) & violated & \(16/45\) & rejected\\
+\(3/4\) & \(7/6\) & \(8/9\) & violated & \(1/2\) & rejected\\
+\bottomrule
+\end{tabular}
+\end{table}
+The Higuchi spin-2 bound in de Sitter \cite{Higuchi1987} reads \(m^2/H^2\ge2\), or equivalently \(\nu^2\le1/4\). This application is a stability screen on the canonical spectral-mass ratio, not a substitute for a full HR perturbation analysis. In the bounded classification above, three of the five Diophantine candidates violate the bound. The branch \(\yt=1/3\) saturates the bound, while BPB/MBE,
+\begin{equation}
+  \yt=\frac{3}{10},\qquad \nu=\frac16,
+\end{equation}
+is strictly on the healthy side, with margin
+\begin{equation}
+  \frac{m_{\rm spec}^2}{H^2}-2
+  =
+  \frac{2}{9}.
+\end{equation}
+Within this bounded table, the Higuchi screen leaves one saturated branch and the strictly healthy BPB branch. The global version of this seed-minimality statement is proven in Sec.~11 by a \(2\)-adic/\(3\)-adic descent argument. Thus the role of the bounded table is pedagogical: it displays the first Higuchi screen before the exact arithmetic descent closes the global minimality claim.
+
+\subsection{The \texorpdfstring{\(\beta_4=1/5\)}{beta4=1/5} conjecture in spectral form}
+
+If the EFT-memory conjecture of Sec.~9 holds,
+\begin{equation}
+  \beta_4=1-s_{\rm HR},
+\end{equation}
+then the spectral identities give
+\begin{equation}
+  \beta_4
+  =
+  \yt^2\Delta_+\Delta_-
+  =
+  \frac{2\nu}{\Delta_+}
+  =
+  \frac15.
+\end{equation}
+This rewriting does not derive \(\beta_4\) from a deeper principle, but it places the conjecture inside the same spectro-geometric framework as the rounded HR branch.
+
+\subsection{Claims and falsification gates}
+
+Claimed:
+\begin{enumerate}
+  \item the identities in this section are exact inside the stated rational-branch assumptions once the canonical spectral-mass normalisation is adopted;
+  \item the bounded five-candidate table is a bounded Diophantine scan, not a global theorem;
+  \item Higuchi screening eliminates three of the five bounded candidates and leaves only a saturated branch plus BPB;
+  \item within the bounded pedagogical table, the empirical acceleration window selects BPB among those survivors; the global seed statement is instead proven arithmetically in Sec.~11.
+\end{enumerate}
+Not claimed:
+\begin{enumerate}
+  \item a quantization of the HR background;
+  \item a first-principles dS/CFT derivation of the BPB branch;
+  \item that \(T_{\rm eff}=T_{\rm dS}/5\) is a thermodynamic theorem;
+  \item a derivation of \(\beta_4=1/5\) from the HR action.
+\end{enumerate}
+
+This section adds three gates. First, any independent derivation of the effective scalar mass on the BPB background should either reproduce the canonical value
+\begin{equation}
+  \frac{m_{\rm spec}^2}{H^2}=\frac{20}{9},
+\end{equation}
+or explicitly identify a non-unit kinetic factor \(C_{\rm kin}\) and re-evaluate the Higuchi margin. Second, any independent reconstruction of the strict-Higuchi rational class should reproduce the \(2\)-adic/\(3\)-adic seed-minimality theorem of Sec.~11. Third, any direct HR/EFT derivation of \(\beta_4\) that does not yield \(2\nu/\Delta_+\) would falsify the spectral form of the memory conjecture, without necessarily falsifying the arithmetic value \(1/5\).
+
+\section{2-adic/3-adic descent: BPB as global seed}
+
+\paragraph{Status of this section.}
+It uses the same spectro-geometric equation as Sec.~10, but no empirical MOND/RAR input; the only physical screen retained in the arithmetic proof is strict Higuchi. An elementary descent theorem closes seed selection without requiring a modular-action principle. The result is arithmetic: it proves that BPB/MBE is the unique minimal-height seed of the strict-Higuchi spectro-geometric Diophantine class. It does not derive the spectral-mass normalisation of Sec.~10, nor a physical modular group action.
+
+\subsection{Setup}
+
+Write
+\begin{equation}
+  \nu=\frac{a}{b},\qquad \gcd(a,b)=1,
+\end{equation}
+and reduce
+\begin{equation}
+  \yt=\frac{p}{q},\qquad \gcd(p,q)=1.
+\end{equation}
+The spectro-geometric equation
+\begin{equation}
+  \nu^2=\frac94-\frac{2}{3\yt}
+\end{equation}
+is equivalent to
+\begin{equation}
+  8qb^2=3p(9b^2-4a^2),
+\end{equation}
+or
+\begin{equation}
+  \yt=\frac{8b^2}{3(9b^2-4a^2)}.
+\end{equation}
+Let
+\begin{equation}
+  g:=\gcd\left(8b^2,\ 3(9b^2-4a^2)\right)
+\end{equation}
+be the reduction factor. Define the modular class
+\begin{equation}
+  k_{\rm mod}:=\frac{12p}{b^2}=\frac{96}{g}.
+\end{equation}
+Here \(k_{\rm mod}\) is a residue-class label for the reduced spectro-geometric fraction; it is not the tower parameter \(k\) used in Sec.~5.
+The strict Higuchi condition is
+\begin{equation}
+  0<\nu<\frac12,
+  \qquad\text{i.e.}\qquad
+  0<a<\frac{b}{2}.
+\end{equation}
+
+\subsection{Valuation lemmas}
+
+The reduction factor \(g\) is controlled entirely by the \(2\)-adic and \(3\)-adic valuations of \(b\).
+
+\paragraph{Lemma 1.}
+The \(2\)-adic valuation of \(g\) is
+\begin{equation}
+v_2(g)=
+\begin{cases}
+0, & v_2(b)=0,\\
+5, & v_2(b)=1,\\
+2, & v_2(b)\ge2.
+\end{cases}
+\end{equation}
+Indeed, \(v_2(8b^2)=3+2v_2(b)\). If \(b\) is odd, \(9b^2-4a^2\) is odd. If \(v_2(b)=1\), write \(b=2b'\) with \(b'\) odd; since \(a\) is odd,
+\[
+9b^2-4a^2=4(9b'^2-a^2)
+\]
+and \(9b'^2-a^2\equiv0\pmod8\), giving \(v_2(g)=5\). If \(v_2(b)\ge2\), \(a\) is odd and \(9b^2-4a^2\equiv4\pmod8\), giving \(v_2(g)=2\).
+
+\paragraph{Lemma 2.}
+The \(3\)-adic valuation of \(g\) is
+\begin{equation}
+v_3(g)=
+\begin{cases}
+0, & 3\nmid b,\\
+1, & 3\mid b.
+\end{cases}
+\end{equation}
+If \(3\mid b\), then \(3\nmid a\) and \(9b^2-4a^2\not\equiv0\pmod3\), while the prefactor contributes exactly one power of \(3\). If \(3\nmid b\), the numerator \(8b^2\) carries no factor of \(3\).
+
+\paragraph{Lemma 3.}
+No prime \(\ell\ge5\) divides \(g\). If such an \(\ell\) divided \(g\), then \(\ell\mid b\) from \(\ell\mid8b^2\), and \(\ell\mid(9b^2-4a^2)\) would imply \(\ell\mid a\), contradicting \(\gcd(a,b)=1\).
+
+\subsection{Six residue classes}
+
+Combining the valuation lemmas,
+\begin{equation}
+  g\in\{1,3,4,12,32,96\},
+\end{equation}
+and therefore
+\begin{equation}
+  k_{\rm mod}\in\{96,32,24,8,3,1\}.
+\end{equation}
+The six classes are:
+\begin{table}[H]
+\centering
+\caption{The six 2-adic/3-adic modular classes.}
+\begin{tabular}{llll}
+\toprule
+\(k_{\rm mod}\) & \(g\) & Condition on \(b\) & Description\\
+\midrule
+1 & 96 & \(v_2(b)=1,\ 3\mid b\) & maximal reduction\\
+3 & 32 & \(v_2(b)=1,\ 3\nmid b\) & even, non-3\\
+8 & 12 & \(v_2(b)\ge2,\ 3\mid b\) & multiple of 12\\
+24 & 4 & \(v_2(b)\ge2,\ 3\nmid b\) & multiple of 4, non-3\\
+32 & 3 & \(b\) odd,\ \(3\mid b\) & odd, 3-class\\
+96 & 1 & \(b\) odd,\ \(3\nmid b\) & unreduced class\\
+\bottomrule
+\end{tabular}
+\end{table}
+Thus the modular classes seen in the scans are not empirical artifacts: they are the exact residue classes generated by \(v_2(b)\) and \(v_3(b)\). The BPB branch lies in the maximal-reduction class \(k_{\rm mod}=1\).
+
+\subsection{Minimum height in each class}
+
+Use the naive height
+\begin{equation}
+  H=\max(p,q).
+\end{equation}
+The strict-Higuchi condition \(0<a<b/2\), together with \(\gcd(a,b)=1\), restricts the first admissible values in each class.
+
+\begin{table}[H]
+\centering
+\caption{Minimum height per 2-adic/3-adic class.}
+\begin{tabular}{llll}
+\toprule
+\(k_{\rm mod}\) & Minimum \((a,b,p,q)\) & Height & Comment\\
+\midrule
+\(\mathbf{1}\) & \(\mathbf{(1,6,3,10)}\) & \(\mathbf{10}\) & BPB / global seed\\
+32 & \((1,3,24,77)\) & 77 & next strict-Higuchi solution\\
+3 & \((3,10,25,81)\) & 81 & next even non-3 class\\
+24 & \((1,4,32,105)\) & 105 & multiple-of-4 class\\
+8 & \((5,12,96,299)\) & 299 & multiple-of-12 class\\
+96 & \((1,5,200,663)\) & 663 & unreduced class\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For \(k_{\rm mod}=1\), write \(b=6m\) with \(m\) odd. Then
+\begin{equation}
+  p=\frac{b^2}{12}=3m^2,
+\end{equation}
+and
+\begin{equation}
+  q=\frac{81m^2-a^2}{8}.
+\end{equation}
+For \(m=1\), strict Higuchi gives the unique admissible value \(a=1\), hence
+\begin{equation}
+  (a,b,p,q)=(1,6,3,10).
+\end{equation}
+For \(m\ge3\), \(p=3m^2\ge27\) and \(q\) already grows quadratically. Thus the class minimum is unique and is BPB. The other five classes have the minima listed in Table 9.
+
+\subsection{Seed-minimality theorem}
+
+\paragraph{Theorem.}
+Among all rational solutions of the spectro-geometric Diophantine equation satisfying strict Higuchi,
+\[
+0<\nu<\frac12,
+\]
+the unique branch of minimal naive height \(H=\max(p,q)\) is
+\begin{equation}
+  (a,b,p,q)=(1,6,3,10).
+\end{equation}
+Equivalently,
+\begin{equation}
+  \nu=\frac16,\qquad \yt=\frac{3}{10}.
+\end{equation}
+This is the BPB/MBE branch. The next solution has height \(77\). The result is global in the rational spectro-geometric class, not bounded to any finite scan. No empirical MOND/RAR input is used in this theorem; the empirical role is only to verify that the arithmetic seed lies in the observed acceleration band.
+
+\subsection{Interpretation}
+
+The role of the empirical MOND/RAR window is now clarified. It is not required to select BPB as the first seed: the seed is already selected by arithmetic descent plus strict Higuchi. The empirical acceleration window validates that the seed lies in the galactic acceleration band, while later family members also approach this band.
+
+A modular-action principle is therefore not needed to close seed selection. A possible deeper arithmetic group action may still exist, but it is an open structural problem rather than a selection mechanism.
+
+\paragraph{Open modular-action problem.}
+Using
+\[
+u=3b-2a,\qquad v=3b+2a,
+\]
+the Diophantine equation can be written symmetrically as
+\begin{equation}
+  2q(u+v)^2=27p\,uv.
+\end{equation}
+This exposes the involution \(u\leftrightarrow v\) and the rational function
+\begin{equation}
+  w=\frac{(u+v)^2}{uv}=\frac{27p}{2q}.
+\end{equation}
+However, this is a genus-zero structure; no non-trivial Mordell--Weil group appears at this level. If a deeper modular action exists, it likely requires an elliptic or automorphic lift. This remains open.
+
+\subsection{Falsification gates}
+
+This section adds three gates:
+\begin{enumerate}
+  \item any strict-Higuchi rational branch with height \(<10\) would falsify the descent theorem;
+  \item any arithmetic derivation of \(g\) allowing primes other than \(2\) and \(3\) would falsify the six-class classification;
+  \item failure to identify a deeper modular group action does not falsify seed-minimality; it only leaves the modular-action problem open.
+\end{enumerate}
+
+
+
+
+% P8S6-BEGIN critical-completion-ledger
+\section{Critical-completion ledger: spectral \texorpdfstring{\(20/9\)}{20/9} and the open action coefficient}
+\label{sec:critical-completion-ledger}
+
+The preceding sections isolate the exact rational BPB/MBE branch, the square closure, the integer and rational tower filters, and the strict-Higuchi descent theorem.  We now add the critical-completion ledger that will be used as the handoff to the BPB/MBE versus \(\Lambda\)CDM scoreboard.  The purpose of this section is not to claim a final covariant HR mass theorem.  Its purpose is to separate three objects that are easily confused:
+
+\begin{enumerate}
+  \item the standard proportional-background HR Fierz--Pauli ledger;
+  \item the strict BPB focal evaluation of the HR polynomial data;
+  \item the BPB effective critical-completion ledger.
+\end{enumerate}
+
+At the BPB focal point, the HR focal combinations satisfy
+\begin{equation}
+  Z(\yt)=\beta_1+2\beta_2\yt+\beta_3\yt^2=0,
+  \qquad
+  U(\yt)=\beta_1+3\beta_2\yt+3\beta_3\yt^2=0.
+\end{equation}
+Thus the standard proportional-background HR Fierz--Pauli ledger contains a vanishing focal object.  In the notation of the audit trail this is the \(cZ=0\) ledger.  This is not a contradiction with the BPB effective value \(20/9\): it means that the BPB effective completion is not to be identified with the naive standard proportional FP mass term.
+
+The scale-invariant spectral ratio of the \(g\)-sector focal source is instead
+\begin{equation}
+  \frac{\VgF{}''(\yt)}{\VgF(\yt)}
+  =
+  \frac{9/5}{81/100}
+  =
+  \frac{20}{9}.
+\end{equation}
+Equivalently, for the BPB critical-completion value \(\beta_4=1/5\),
+\begin{equation}
+  \frac{\beta_4}{\yt^2}
+  =
+  \frac{1/5}{9/100}
+  =
+  \frac{20}{9}.
+\end{equation}
+This is the spectral critical-completion value.  It is exact arithmetic, but its physical interpretation still depends on the constrained scalar normalisation.
+
+The reduced BPB critical coordinate used in the conditional Schur ledger is
+\begin{equation}
+  Q_D = h-\frac{2}{\yt}\delta y
+      = h-\frac{20}{3}\delta y .
+\end{equation}
+In the reduced Schur-pair model audited in the Paper IX theory-side gates, the target coefficient is recovered when the auxiliary stiffness is identified with the BPB value \(\beta_4=1/5\).  In that conditional model,
+\begin{equation}
+  c_{\rm eff}
+  =
+  \frac{\beta_4}{\yt^2}
+  =
+  \frac{20}{9}.
+\end{equation}
+This is why the result is recorded as a spectral plus conditional Schur critical-completion value.
+
+The guardrail is essential.  The above equations do not yet constitute a final derivation of the physical mass from the fully constrained covariant HR action.  The remaining object is the fully constrained action coefficient
+\begin{equation}
+  \operatorname{coef}_{\rm total}(Q_D^2),
+\end{equation}
+after all lapse, shift, scalar, and constraint variables have been eliminated in a source-locked HR perturbation calculation.  The mini-ADM and reduced Schur-pair audits are useful because they identify the exact target and the necessary algebraic structure, but they do not by themselves close the final physical mass theorem.
+
+The manuscript therefore uses the following status table.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.30\linewidth}p{0.25\linewidth}p{0.34\linewidth}}
+\hline
+Object & Status & Paper VIII wording \\
+\hline
+Exact rational branch & closed in stated class & \(\yt=3/10\), \(\yp=9/10\), \(\VgF(\yt)=81/100\), \(\Delta\Omega=81/500\), \(s_{\rm HR}=4/5\). \\
+Spectral ratio & closed algebraically & \(\VgF{}''(\yt)/\VgF(\yt)=20/9\). \\
+Conditional Schur completion & conditional/source-locked & \(20/9\) is recovered in the reduced BPB critical-completion ledger. \\
+Standard HR proportional FP ledger & separate ledger & The focal \(cZ\) object vanishes and must not be collapsed into the BPB effective ledger. \\
+Fully constrained action coefficient & open & \(\operatorname{coef}_{\rm total}(Q_D^2)\) remains to be derived. \\
+\hline
+\end{tabular}
+\caption{Critical-completion status ledger.}
+\label{tab:critical-completion-status}
+\end{table}
+
+This section therefore sharpens the theory boundary of Paper VIII.  The paper may use \(20/9\) as a spectral plus conditional critical-completion value, but it must not present this value as a final physical HR mass theorem until the fully constrained action coefficient has been source-locked.
+% P8S6-END critical-completion-ledger
+
+
+\section{Discussion and conclusion}
+
+The BPB/MBE HR rational branch is now constrained by multiple independent structures:
+\begin{enumerate}
+  \item exact D=4 rational branch arithmetic;
+  \item square closure and focal-point identities;
+  \item \(g/f\) factorization and conditional matching;
+  \item integer-tower arithmetic uniqueness;
+  \item rational-tower low-height minimality;
+  \item explicit falsification gates;
+  \item a conjectural \(\beta_4 = 1/5\) memory closure;
+  \item a spectro-geometric Higuchi screening;
+  \item a \(2\)-adic/\(3\)-adic seed-minimality theorem.
+\end{enumerate}
+
+The deep physical origin remains open. In particular, we have not derived square closure, rational \(\nu\), or the full \(\beta_4\) memory rule from the covariant HR action.
+
+
+\begin{table}[H]
+\centering
+\caption{Proof-status summary.}
+\begin{tabular}{p{0.35\linewidth}p{0.50\linewidth}}
+\toprule
+Component & Status\\
+\midrule
+Exact HR rational branch & closed algebra inside branch assumptions\\
+Square closure equivalences & closed algebra inside D=4 rational tower\\
+\(g/f\) factorization & closed algebra; physical origin open\\
+Integer-tower \(k=3\) selection & computer-assisted arithmetic theorem\\
+Rational-\(k\) minimality & scan/height proposition; global theorem open\\
+Permanent projection \(X=1\) & reduced diagnostic; Hamiltonian/gauge derivation open\\
+Stability & first checks pass; full bimetric perturbation analysis open\\
+\(\beta_4=1/5\) memory closure & conjectural EFT closure with strong numerical lock\\
+Spectro-geometric Higuchi screening & focal-ratio derived up to \(C_{\rm kin}\); scalar kinetic factor open\\
+\(2\)-adic/\(3\)-adic seed-minimality & global arithmetic theorem; modular group action open\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\paragraph{Reproducibility release.}
+A companion release should include: exact-fraction audits for Secs.~2--4, the Sage/Magma scripts and raw output for the integer-tower theorem, the rational-\(k\) scan table for the height-minimality proposition, the 2-adic/3-adic descent proof and cross-check scan output, the L3 partial-derivation note and HR perturbation scaffold, the \(\beta_4\) C1--C9 memory-closure diagnostics, and the claim-source lock table separating theorems, propositions, diagnostics, conjectures, and guardrails.
+
+The appropriate final status is:
+\[
+\boxed{
+\text{exact, minimal, falsifiable, and reproducible, but not yet a complete first-principles derivation.}
+}
+\]
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+
+\end{document}

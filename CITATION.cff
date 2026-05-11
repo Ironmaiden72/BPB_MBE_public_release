@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite the Zenodo DOI."
+title: "BPB/MBE Paper VIII v1.16 — Rational HR Branch, Square Closure, 2-adic/3-adic Descent, and Critical-Completion Ledger"
+authors:
+  - family-names: "Pelletier"
+    given-names: "Fabien"
+doi: "10.5281/zenodo.20118392"
+date-released: "2026-05-11"
+version: "v1.16"
+license: "CC-BY-4.0"

@@ -1,0 +1,27 @@
+# Paper VIII Zenodo publication lock
+
+Status: P8S8_PAPERVIII_ZENODO_PUBLICATION_LOCK_DONE
+Published: 2026-05-11
+Resource type: Preprint
+License: CC BY 4.0
+
+Title:
+BPB/MBE Paper VIII v1.16 — Rational HR Branch, Square Closure, 2-adic/3-adic Descent, and Critical-Completion Ledger
+
+Version DOI:
+10.5281/zenodo.20118392
+
+Concept / all-versions DOI:
+10.5281/zenodo.20118391
+
+Related BPB/MBE corpus DOI:
+10.5281/zenodo.20048680
+
+Published file:
+BPB_MBE_PaperVIII_v1_16_Zenodo_20260511T075251Z.zip
+
+Citation:
+PELLETIER, F. (2026). BPB/MBE Paper VIII v1.16 — Rational HR Branch, Square Closure, 2-adic/3-adic Descent, and Critical-Completion Ledger. Zenodo. https://doi.org/10.5281/zenodo.20118392
+
+Scope:
+Paper VIII is public. Paper IX is intentionally excluded from this bundle and remains internal until Paper X+ results are stabilized.
